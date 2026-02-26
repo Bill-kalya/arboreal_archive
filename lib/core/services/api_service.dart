@@ -51,4 +51,14 @@ class ApiService {
       throw Exception('API Error: ${e.message}');
     }
   }
+
+  /// Make a request to an absolute URL (outside of baseUrl)
+  Future<dynamic> getAbsolute(String url, {Map<String, dynamic>? queryParameters}) async {
+    try {
+      final response = await Dio().get(url, queryParameters: queryParameters);
+      return response.data;
+    } on DioException catch (e) {
+      throw Exception('API Error: ${e.message}');
+    }
+  }
 }

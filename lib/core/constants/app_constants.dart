@@ -7,6 +7,10 @@ class AppConstants {
   // API Endpoints
   static const String treesEndpoint = '/trees';
   static const String categoriesEndpoint = '/trees/categories';
+
+  // Trefle API Configuration
+  static const String trefleApiEndpoint = 'https://trefle.io/api/v1/plants';
+  static const String trefleApiToken = 'usr-7rf6-7ptU6BllKWRc2p5TIiiPp2_2o7B46wVOFg-uPw';
 }
 
 class AppColors {

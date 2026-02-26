@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 import 'package:arboreal_archive/features/trees/presentation/blocs/tree_bloc.dart';
 import 'package:arboreal_archive/features/trees/presentation/widgets/tree_card.dart';
 import 'package:arboreal_archive/features/trees/data/models/tree_model.dart';
@@ -74,6 +75,22 @@ class _HomePageState extends State<HomePage> {
         title: const Text('Arboreal Archive'),
         backgroundColor: Colors.green,
         foregroundColor: Colors.white,
+        actions: [
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
+            child: ElevatedButton.icon(
+              onPressed: () {
+                context.go('/plants');
+              },
+              icon: const Icon(Icons.explore),
+              label: const Text('Trefle Database'),
+              style: ElevatedButton.styleFrom(
+                backgroundColor: Colors.green[700],
+                foregroundColor: Colors.white,
+              ),
+            ),
+          ),
+        ],
       ),
       body: Column(
         children: [

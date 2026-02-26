@@ -2,7 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:arboreal_archive/core/themes/app_theme.dart';
 import 'package:arboreal_archive/features/trees/data/repositories/tree_repository.dart';
+import 'package:arboreal_archive/features/trees/data/repositories/plant_repository.dart';
 import 'package:arboreal_archive/features/trees/presentation/blocs/tree_bloc.dart';
+import 'package:arboreal_archive/features/trees/presentation/blocs/plant_bloc.dart';
 import './routes/app_router.dart';
 
 class ArborealArchiveApp extends StatelessWidget {
@@ -15,13 +17,19 @@ class ArborealArchiveApp extends StatelessWidget {
     return MultiRepositoryProvider(
       providers: [
         RepositoryProvider(create: (context) => TreeRepository()),
+        RepositoryProvider(create: (context) => PlantRepository()),
       ],
       child: MultiBlocProvider(
         providers: [
           BlocProvider(
             create: (context) => TreeBloc(
               treeRepository: context.read<TreeRepository>(),
-            )..add(const LoadTrees()),
+            ),
+          ),
+          BlocProvider(
+            create: (context) => PlantBloc(
+              plantRepository: context.read<PlantRepository>(),
+            ),
           ),
         ],
         child: MaterialApp.router(
